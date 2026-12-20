@@ -7,7 +7,7 @@ files only through OODOS's calls (`<os.h>`), never by touching hardware. The pla
 mechanics: a 7-bag, SRS rotation, hold, a ghost and lock delay. Ten jobs (levels) each have their own backdrop and
 their own song, faster every job, then an endless overtime.
 
-Written 2026-11-20 for the OO-1 and moved to the OO-2 on 2026-12-11, built since 2026-12-16 with the **OO-2 SDK 0.2.0** (OODOS 2.9), and first written against SDK 0.1.0 (oocs
+Written 2026-11-20 for the OO-1 and moved to the OO-2 on 2026-12-11, built since 2026-12-19 with the **OO-2 SDK 0.3.0** (OODOS 2.13), before that 0.2.0 (OODOS 2.9), and first written against SDK 0.1.0 (oocs
 `sdk/pins`: oocc `6c7f34cd`, oodos `d8ee0ef3`, kit `oo2/0.12`) and **OODOS 2.7**'s Programmer's Guide (oodos `main`
 `0861b88`). The plan is [PLAN.md](PLAN.md); the screens are in [mockups/](mockups/); the art, audio and the scripts
 that make them are in [art/](art/), [audio/](audio/) and [tools/](tools/).
@@ -599,9 +599,9 @@ effect starts, the card plays it at no cost to the 65816. OODOS frees everything
   file is opened by its path there. Installing the game is copying the bundle: nothing is kept outside it.
 - Screens, the sheet, the font and the sprite images by `vid_fload`; tunes and the sound bank by `snd_fload`; each
   file opened with `fs_open` and closed after its load.
-- Missing or bad `STAX.UI`, `STAX.FNT`, `STAX.SPR` or `TITLE.SCR`: give the display back, print one line on the
-  errors stream (`con_eputs`), exit with a non-zero code. A missing or short backdrop: a plain `$111` screen. A missing
-  `.SID` or `STAX.SFX`: no music or no effects.
+- Missing or bad `STAX.UI`, `STAX.FNT`, `STAX.SPR` or `TITLE.SCR`: give the display back, print one line on the errors
+  stream (`say_err`, which sends it to COM1 too, for the tests), exit with a non-zero code. A missing or short backdrop:
+  a plain `$111` screen. A missing `.SID` or `STAX.SFX`: no music or no effects.
 - `HISCORE.DAT` (the top score) and `SETTINGS.DAT` (one record), in the bundle, read at startup and written on
   change; a write that fails is reported once on the errors stream (`stax: can't save HISCORE.DAT`) and play goes on.
   - **The form of both:** `S`, then `S` (settings) or `H` (high score), a version (1), the length of the body, the body,

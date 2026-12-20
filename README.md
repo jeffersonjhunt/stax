@@ -23,4 +23,4 @@ in the spec ("Controls and input"), with a gamepad's buttons. The game writes tw
 | [tools/](tools/) | the scripts that made all of it |
 | [reference/](reference/) | the owner's answers and pointers into the OOCS repos |
 
-Builds with the **OO-2 SDK 0.2.0** (`make OO2SDK=/path/to/oo2-sdk-0.2.0-<platform>`), whose card is OODOS 2.9.
+Builds with the **OO-2 SDK 0.3.0** (`make OO2SDK=/path/to/oo2-sdk-0.3.0-<platform>`), whose card is OODOS 2.13.

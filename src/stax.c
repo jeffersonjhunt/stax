@@ -18,6 +18,7 @@
 #include "settings.h"
 #include "sheet.h"
 #include "sound.h"
+#include "say.h"
 
 /* The states (the spec's flow). */
 enum {
@@ -114,9 +115,7 @@ static void enter(int st)
 static void fatal(int have_vid, const char *what)
 {
     if (have_vid) vid_close();
-    con_eputs("stax: ");
-    con_eputs(what);
-    con_eputs("\n");
+    say_err("stax: %s", what);
     os_exit(1);
 }
 
@@ -143,7 +142,7 @@ static void keep_score(void)
 static void quit(void)
 {
     if (replay) {
-        printf("stax: -T score %lu sum %lu\n", (unsigned long)g.score, board_sum());
+        say("stax: -T score %lu sum %lu", (unsigned long)g.score, board_sum());
     } else {
         unsigned long n = 0;
         unsigned i;
@@ -151,12 +150,15 @@ static void quit(void)
         for (i = 0; i < SFX_N; i++) n += sound_effects[i];
 #ifdef STAX_SEED
         /* The test build: how many of each effect, in sfx.h's order. */
-        printf("stax: sfx");
-        for (i = 0; i < SFX_N; i++) printf(" %u", sound_effects[i]);
-        printf("\n");
+        {
+            char sfx[SFX_N * 6 + 1];
+            char *at = sfx;
+            for (i = 0; i < SFX_N; i++) at += sprintf(at, " %u", sound_effects[i]);
+            say("stax: sfx%s", sfx);
+        }
 #endif
-        printf("stax: ended, score %lu, effects %lu, refused %u, tunes %u\n", (unsigned long)g.score, n, sound_refused,
-               sound_tunes);
+        say("stax: ended, score %lu, effects %lu, refused %u, tunes %u", (unsigned long)g.score, n, sound_refused,
+            sound_tunes);
     }
     sound_close();
     in_close();
@@ -575,7 +577,7 @@ static void run_replay(void)
     uint32_t pressed;
 
     game_init(&g, 1, T_SEED);
-    printf("stax: ready\n");
+    say("stax: ready");
     for (f = 0; f < T_MAXFRAME && g.state != 2; f++) {
         if (TSCRIPT[f] != T_NONE) engine_press(&g.eng, act[TSCRIPT[f]]);
         /* Release the move held last frame (so a held move is one frame each). */
@@ -616,7 +618,7 @@ int main(void)
 
     settings_load();
     sound_set(&set);
-    printf("stax: ready\n");
+    say("stax: ready");
     enter(ST_TITLE);
     for (;;) {
         switch (state) {

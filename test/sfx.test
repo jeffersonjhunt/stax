@@ -2,6 +2,11 @@
 # hears it, and checks its priority and the volumes.
 fail staxsfx: error
 fail WRONG
-wait STAX:/>
+# From OODOS 2.13 COM1 is a terminal of its own, with its own shell: its prompt says the card is up, though
+# the screen's Startup may not have run yet, so the volume's line is looked for on the screen. The game's lines
+# reach COM1 as ESC _ strings (src/say.c); the screen's prompt does not.
+wait SYSTEM:/> 
+sleep 1000
+screen-shows STAX: mounted
 usb STAXSFX\r
 wait staxsfx: 16 effects right, 0 wrong

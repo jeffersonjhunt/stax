@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <os.h>
+#include "say.h"
 #include "files.h"
 #include "sound.h"
 
@@ -165,15 +166,15 @@ int main(void)
     static struct in_event ev[8];
     unsigned long ms = 0, want;
     unsigned i, j, loud = 0, right = 0, rules = 0;
-    int got;
+    int got, ok;
 
     if (!files_find() || !sound_open() || in_open(INK_SOUND, 0)) {
-        printf("staxsfx: error: no bundle or no sound card\n");
+        say("staxsfx: error: no bundle or no sound card");
         return 1;
     }
     for (i = 1; i <= 10; i++) sound_job(i);
     sound_stop();
-    if (sound_tunes != 10) printf("WRONG: only %u songs start\n", sound_tunes);
+    if (sound_tunes != 10) say("WRONG: only %u songs start", sound_tunes);
     for (i = 0; i < SFX_N; i++) {
         want = 0;
         loud = 0;
@@ -182,9 +183,10 @@ int main(void)
         sound_effect(i);
         got = hear(&ms, &loud);
         if (got == (int)i && want > 0 && ms >= want && ms < want + SLACK && loud > 0)
-            right++;
-        else printf("WRONG: ");
-        printf("effect %u %s: %d done in %lu ms of %lu, level %u\n", i, order[i], got, ms, want, loud);
+            ok = 1, right++;
+        else ok = 0;
+        say("%seffect %u %s: %d done in %lu ms of %lu, level %u", ok ? "" : "WRONG: ", i, order[i], got, ms, want,
+            loud);
     }
     sound_effect(SFX_LOCK);
     sound_effect(SFX_QUAD);
@@ -198,18 +200,18 @@ int main(void)
         for (j = 0; j < 64 && takes(SFX_HOLD) < 0; j++) { }
         got = takes(i);
         if (got == at[i]) rules++;
-        else printf("WRONG: effect %u %s: took a voice at %d, not %u\n", i, order[i], got, at[i]);
+        else say("WRONG: effect %u %s: took a voice at %d, not %u", i, order[i], got, at[i]);
         tm_sleep(1500);                 /* until all of them are done */
         while (in_read(ev, 8, 0, &j) == 0 && j) { }
     }
     if (rules != 2 + SFX_N || sound_refused)
-        printf("WRONG: the one that plays of several, or its priority, or %u refused\n", sound_refused);
+        say("WRONG: the one that plays of several, or its priority, or %u refused", sound_refused);
     if (!volumes()) {
-        printf("WRONG: the volumes\n");
+        say("WRONG: the volumes");
         rules = 0;
     }
     sound_close();
     in_close();
-    printf("staxsfx: %u effects right, %u wrong\n", right, SFX_N - right);
+    say("staxsfx: %u effects right, %u wrong", right, SFX_N - right);
     return right != SFX_N || rules != 2 + SFX_N;
 }

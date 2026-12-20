@@ -6,7 +6,12 @@
 # colour. A letter is two glyphs, 16 pixels wide. `sleep` is machine time, and a key is held a few frames.
 
 fail stax: error
-wait STAX:/>
+# From OODOS 2.13 COM1 is a terminal of its own, with its own shell: its prompt says the card is up, though
+# the screen's Startup may not have run yet, so the volume's line is looked for on the screen. The game's lines
+# reach COM1 as ESC _ strings (src/say.c); the screen's prompt does not.
+wait SYSTEM:/> 
+sleep 1000
+screen-shows STAX: mounted
 usb STAX-S\r
 wait stax: ready
 sleep 1200
@@ -427,4 +432,7 @@ sleep 200
 key down q
 wait refused 0
 key up q
-wait STAX:/>
+# The console's screen is back (screen-shows fails while a program holds the display). An older prompt may be
+# on it too, so the next program's wait, not this, shows the shell is ready.
+sleep 300
+screen-shows STAX:/>

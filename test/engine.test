@@ -1,6 +1,14 @@
 # The engine's tests on the card: STAXTEST, every case right.
 fail FAIL:
-wait STAX:/>
+# From OODOS 2.13 COM1 is a terminal of its own, with its own shell: its prompt says the card is up, though
+# the screen's Startup may not have run yet, so the volume's line is looked for on the screen. The game's lines
+# reach COM1 as ESC _ strings (src/say.c); the screen's prompt does not.
+wait SYSTEM:/> 
+sleep 1000
+screen-shows STAX: mounted
 usb STAXTEST\r
 wait  passed, 0 failed
-wait STAX:/>
+# The console's screen is back (screen-shows fails while a program holds the display). An older prompt may be
+# on it too, so the next program's wait, not this, shows the shell is ready.
+sleep 300
+screen-shows STAX:/>

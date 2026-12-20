@@ -16,15 +16,13 @@
 #include "files.h"
 #include "sheet.h"
 #include "sprpal.h"
+#include "say.h"
 
 
 void screen_fatal(const char *what, const char *name)
 {
     vid_close();
-    con_eputs("stax: ");
-    con_eputs(what);
-    con_eputs(name);
-    con_eputs("\n");
+    say_err("stax: %s%s", what, name);
     os_exit(1);
 }
 

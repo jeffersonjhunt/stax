@@ -7,14 +7,15 @@
  *
  * MIT licence: see TRADEMARKS.md. */
 #include <stdio.h>
+#include "say.h"
 #include "engine.h"
 #include "events.h"
 
 static int passed, failed;
 
 #define CHECK(cond, msg) do { \
-    if (cond) { passed++; printf("PASS: %s\n", msg); } \
-    else      { failed++; printf("FAIL: %s\n", msg); } \
+    if (cond) { passed++; say("PASS: %s", msg); } \
+    else      { failed++; say("FAIL: %s", msg); } \
 } while (0)
 
 /* --- Pieces: every (piece, rotation) state matches the SRS reference table ---
@@ -1619,7 +1620,7 @@ static void test_replay_t(void)
         if (g.state == 2) break;
     }
 
-    printf("  -T measured: score %lu sum %lu\n", (unsigned long)g.score, gt_board_sum());
+    say("  -T measured: score %lu sum %lu", (unsigned long)g.score, gt_board_sum());
     CHECK(g.state == 0, "-T: still playing after 120 frames");
     CHECK((unsigned long)g.score == 212, "-T: final score is the golden (212)");
     CHECK(gt_board_sum() == 96, "-T: board cell-sum is the golden (96)");
@@ -1627,7 +1628,7 @@ static void test_replay_t(void)
 
 int main(void)
 {
-    printf("staxtest: engine tests\n");
+    say("staxtest: engine tests");
 
     test_pieces();
     test_xorshift_nonzero();
@@ -1698,6 +1699,6 @@ int main(void)
     test_lock_report();
     test_replay_t();
 
-    printf("staxtest: %d passed, %d failed\n", passed, failed);
+    say("staxtest: %d passed, %d failed", passed, failed);
     return failed ? 1 : 0;
 }
