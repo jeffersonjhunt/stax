@@ -22,7 +22,7 @@
 void screen_fatal(const char *what, const char *name)
 {
     vid_close();
-    say("stax: %s%s", what, name);
+    say_err("stax: %s%s", what, name);
     os_exit(1);
 }
 

@@ -10,10 +10,12 @@
 # A picture's are its master's, in art/backdrops/, at 75% behind play. Loading one takes about 0.75 s.
 
 fail stax: error
-# From OODOS 2.13 COM1 is a terminal of its own: its shell's prompt says the card is up, and Startup has put
-# the screen's shell in STAX:. The game's lines reach COM1 as ESC _ strings (src/say.c); the screen's prompt
-# does not, so it is looked for on the screen.
+# From OODOS 2.13 COM1 is a terminal of its own, with its own shell: its prompt says the card is up, though
+# the screen's Startup may not have run yet, so the volume's line is looked for on the screen. The game's lines
+# reach COM1 as ESC _ strings (src/say.c); the screen's prompt does not.
 wait SYSTEM:/> 
+sleep 1000
+screen-shows STAX: mounted
 usb STAX\r
 wait stax: ready
 
@@ -88,6 +90,8 @@ sleep 100
 key down q
 wait effects 9, refused 0, tunes 2
 key up q
+# The console's screen is back (screen-shows fails while a program holds the display). An older prompt may be
+# on it too, so the next program's wait, not this, shows the shell is ready.
 sleep 300
 screen-shows STAX:/>
 
@@ -119,25 +123,27 @@ sleep 100
 key down q
 wait effects 0, refused 0, tunes 4
 key up q
+# The console's screen is back (screen-shows fails while a program holds the display). An older prompt may be
+# on it too, so the next program's wait, not this, shows the shell is ready.
 sleep 300
 screen-shows STAX:/BARE>
 usb CD STAX:/NOUI\r
 sleep 1000
 screen-shows STAX:/NOUI>
 
-# A bundle without its sheet: a line that names it, and the shell again.
+# A bundle without its sheet: a line that names it, and the shell again (STAX-T's wait, below, needs the shell).
 usb STAX\r
 wait stax: can't find STAX.APP/STAX.UI
 sleep 300
-screen-shows STAX:/NOUI>
 usb CD STAX:/\r
 sleep 1000
-screen-shows STAX:/>
 
 # The -T replay: a deterministic run whose final score and board sum are the golden. STAX-T is built with
 # -DSTAX_T so its main always runs the replay (the emulator's usb does not pass a command line to proc_args,
 # so the -T is selected by the binary, not an argument).
 usb STAX-T\r
 wait stax: -T score 212 sum 96
+# The console's screen is back (screen-shows fails while a program holds the display). An older prompt may be
+# on it too, so the next program's wait, not this, shows the shell is ready.
 sleep 300
 screen-shows STAX:/>

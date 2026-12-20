@@ -115,7 +115,7 @@ static void enter(int st)
 static void fatal(int have_vid, const char *what)
 {
     if (have_vid) vid_close();
-    say("stax: %s", what);
+    say_err("stax: %s", what);
     os_exit(1);
 }
 

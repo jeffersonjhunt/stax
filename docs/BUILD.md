@@ -28,13 +28,18 @@ export OO2SDK=~/oo2-sdk/oo2-sdk-0.3.0-linux-arm64
 make            # build/STAX.816, its map and labels
 make app        # build/STAX.APP: the bundle, the game as it ships
 make card       # build/STAX.img: the test card, OODOS and a volume, STAX:, with the bundle on it
-make run        # boot that card in the emulator
+make run        # boot that card in the emulator: start STAX from the debugger (below)
 make test       # headless: test/stax.test (+ the engine's, from B3)
 make sidtest    # every frame of every song, on a 6502 here
 make clean
 ```
 
 `make OO2SDK=/path/to/...` overrides per invocation. `OO2SDK` is not committed; it is the machine's SDK path.
+
+In `make run` your terminal is COM1, from OODOS 2.13 a terminal of its own with its own shell. STAX needs the
+display and the USB keyboard, so typed there it says `stax: video error`: start it on the screen instead. Press
+Ctrl-], then at the `debug>` prompt `type STAX\r` (typed on the USB keyboard) and `r` to run on. To see and play it,
+put `build/STAX.img` in the Mac app's SD slot or the web page's (Settings, SD card, Insert...).
 
 ## Installing the game
 

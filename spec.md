@@ -599,9 +599,9 @@ effect starts, the card plays it at no cost to the 65816. OODOS frees everything
   file is opened by its path there. Installing the game is copying the bundle: nothing is kept outside it.
 - Screens, the sheet, the font and the sprite images by `vid_fload`; tunes and the sound bank by `snd_fload`; each
   file opened with `fs_open` and closed after its load.
-- Missing or bad `STAX.UI`, `STAX.FNT`, `STAX.SPR` or `TITLE.SCR`: give the display back, print one line on the
-  errors stream (`con_eputs`), exit with a non-zero code. A missing or short backdrop: a plain `$111` screen. A missing
-  `.SID` or `STAX.SFX`: no music or no effects.
+- Missing or bad `STAX.UI`, `STAX.FNT`, `STAX.SPR` or `TITLE.SCR`: give the display back, print one line on the errors
+  stream (`say_err`, which sends it to COM1 too, for the tests), exit with a non-zero code. A missing or short backdrop:
+  a plain `$111` screen. A missing `.SID` or `STAX.SFX`: no music or no effects.
 - `HISCORE.DAT` (the top score) and `SETTINGS.DAT` (one record), in the bundle, read at startup and written on
   change; a write that fails is reported once on the errors stream (`stax: can't save HISCORE.DAT`) and play goes on.
   - **The form of both:** `S`, then `S` (settings) or `H` (high score), a version (1), the length of the body, the body,

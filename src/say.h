@@ -9,4 +9,7 @@
 /* printf's format and arguments; the line ends here (no "\n" in fmt). At most 159 characters. */
 void say(const char *fmt, ...);
 
+/* The same, on the errors stream (stderr), for a line that says something went wrong. */
+void say_err(const char *fmt, ...);
+
 #endif

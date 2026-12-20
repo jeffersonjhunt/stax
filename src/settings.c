@@ -77,7 +77,7 @@ static void save(const char *name, char what, const void *body, unsigned n)
     }
     if ((e || done != HEAD + n + 2) && !told) {
         told = 1;
-        say("stax: can't save %s", name);
+        say_err("stax: can't save %s", name);
     }
 }
 

@@ -4,7 +4,7 @@
 #   make            build/STAX.816, its map and labels
 #   make app        build/STAX.APP: the bundle, the game as it ships
 #   make card       build/STAX.img: a test card, the SDK's OODOS card and a volume, STAX:, with the bundle on it
-#   make run        boot that card in the emulator
+#   make run        boot that card in the emulator; start STAX on the screen from its debugger (docs/BUILD.md)
 #   make test       the game's and engine's tests, headless
 #   make sidtest    the songs, every frame, on a 6502 here (make test plays parts of them on the card)
 #   make clean
