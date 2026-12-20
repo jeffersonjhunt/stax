@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <os.h>
+#include "say.h"
 
 #define SONGS 10u
 #define REC   50u
@@ -42,7 +43,7 @@ static int check(unsigned fh, unsigned song, unsigned long loop, unsigned long e
 
     n = sizeof st;
     if (snd_cmd(SOP_TUNE_STATUS, 0, 0, st, &n) || st[0] != 3) {
-        printf("song %u: not paused: state %u\n", song, st[0]);
+        say("song %u: not paused: state %u", song, st[0]);
         return 0;
     }
     n = sizeof got;
@@ -52,7 +53,7 @@ static int check(unsigned fh, unsigned song, unsigned long loop, unsigned long e
     f = calls - 1;
     while (f > end) f -= end - loop;
     if (!record(fh, f + 1, want) || !record(fh, (f == end ? loop + 1 : f + 1) + 1, next)) {
-        printf("song %u: no record of frame %lu\n", song, f);
+        say("song %u: no record of frame %lu", song, f);
         return 0;
     }
     for (i = 0; i < REC; i++) {
@@ -61,13 +62,13 @@ static int check(unsigned fh, unsigned song, unsigned long loop, unsigned long e
         if (got[i] == want[i]) continue;
         ahead = 1;
         if (got[i] != next[i] || midway) {
-            printf("song %u: call %lu: register %u is %02X, not %02X\n", song, calls, i, got[i], want[i]);
+            say("song %u: call %lu: register %u is %02X, not %02X", song, calls, i, got[i], want[i]);
             return 0;
         }
     }
     midway += ahead;
     if (nonzero < 4) {
-        printf("song %u: call %lu: silent\n", song, calls);
+        say("song %u: call %lu: silent", song, calls);
         return 0;
     }
     printf("%lu ", calls);
@@ -106,7 +107,7 @@ static int test(unsigned song)
     (void)snd_cmd(SOP_TUNE_STOP, 0, 0, 0, 0);
     snd_free(h);
     fs_close(fh);
-    printf("song %u %s\n", song, ok ? "right" : "WRONG");
+    say("song %u %s", song, ok ? "right" : "WRONG");
     return (int)ok;
 }
 
@@ -114,11 +115,11 @@ int main(void)
 {
     unsigned song, right = 0;
     if (snd_open()) {
-        printf("staxsid: error: no sound card\n");
+        say("staxsid: error: no sound card");
         return 1;
     }
     for (song = 1; song <= SONGS; song++) right += (unsigned)test(song);
     snd_close();
-    printf("staxsid: %u songs right, %u wrong\n", right, SONGS - right);
+    say("staxsid: %u songs right, %u wrong", right, SONGS - right);
     return right != SONGS;
 }

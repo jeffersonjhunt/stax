@@ -10,6 +10,7 @@
 #include "stax.h"
 #include "files.h"
 #include "settings.h"
+#include "say.h"
 
 #define VERSION 1
 #define HEAD    4u
@@ -76,9 +77,7 @@ static void save(const char *name, char what, const void *body, unsigned n)
     }
     if ((e || done != HEAD + n + 2) && !told) {
         told = 1;
-        con_eputs("stax: can't save ");
-        con_eputs(name);
-        con_eputs("\n");
+        say("stax: can't save %s", name);
     }
 }
 

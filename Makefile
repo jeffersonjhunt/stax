@@ -1,6 +1,6 @@
 # STAX's build, card, run and test, by the OO-2 SDK. After oocs's examples/starter.
 #
-#   make OO2SDK=~/oo2-sdk/oo2-sdk-0.2.0-linux-arm64   (or export OO2SDK once; docs/BUILD.md)
+#   make OO2SDK=~/oo2-sdk/oo2-sdk-0.3.0-linux-arm64   (or export OO2SDK once; docs/BUILD.md)
 #   make            build/STAX.816, its map and labels
 #   make app        build/STAX.APP: the bundle, the game as it ships
 #   make card       build/STAX.img: a test card, the SDK's OODOS card and a volume, STAX:, with the bundle on it
@@ -15,7 +15,7 @@
 OO2SDK ?= $(error set OO2SDK to the SDK's folder, the one holding bin/ and README.txt; docs/BUILD.md)
 
 NAME   := STAX
-SRC    := src/stax.c src/engine.c src/input.c src/sound.c src/files.c src/settings.c src/menu.c \
+SRC    := src/stax.c src/say.c src/engine.c src/input.c src/sound.c src/files.c src/settings.c src/menu.c \
           render/screen.c render/draw.c \
           engine/pieces.c engine/rng.c engine/board.c engine/srs.c engine/game.c
 # The headers the sheet's tool writes; the engine's tests need none of them, nor the tool.
@@ -31,7 +31,7 @@ TESTS  := test/stax.test test/play.test test/job.test test/engine.test test/sid.
 ENGINE := 1
 
 # STAXTEST: the engine test program, built from the engine's sources and test/staxtest.c.
-STAXTEST_SRC := test/staxtest.c engine/pieces.c engine/rng.c engine/board.c \
+STAXTEST_SRC := test/staxtest.c src/say.c engine/pieces.c engine/rng.c engine/board.c \
                 engine/srs.c engine/game.c src/engine.c
 
 all: $(B)/$(NAME).816
@@ -68,26 +68,26 @@ $(B)/STAXTEST.816: $(STAXTEST_SRC) $(ENGHDR) | $(B)
 	$(OO2SDK)/bin/cl65 $(CFLAGS) -m $(B)/STAXTEST.map -Ln $(B)/STAXTEST.lbl -o $@ $(STAXTEST_SRC) os.lib
 
 # STAXSID: the songs on the card's own 6510 and SIDs, against the registers the tracker wrote (test/sid.test).
-$(B)/STAXSID.816: test/staxsid.c | $(B)
-	$(OO2SDK)/bin/cl65 $(CFLAGS) -m $(B)/STAXSID.map -Ln $(B)/STAXSID.lbl -o $@ test/staxsid.c os.lib
+$(B)/STAXSID.816: test/staxsid.c src/say.c src/say.h | $(B)
+	$(OO2SDK)/bin/cl65 $(CFLAGS) -m $(B)/STAXSID.map -Ln $(B)/STAXSID.lbl -o $@ test/staxsid.c src/say.c os.lib
 
 # STAXSFX: the effects on the card, by the game's own sound.c (test/sfx.test).
 # How long each effect is: the .wav files' names, and their samples (after a 44-byte head).
 $(B)/sfxwavs.h: $(wildcard audio/sfx/*.wav) | $(B)
 	for f in $^; do echo "{ \"$$(basename $$f .wav)\", $$(($$(wc -c < $$f) - 44)) },"; done > $@
 
-$(B)/STAXSFX.816: test/staxsfx.c src/sound.c src/files.c $(B)/sfxwavs.h $(HDR) | $(B)
+$(B)/STAXSFX.816: test/staxsfx.c src/sound.c src/files.c src/say.c $(B)/sfxwavs.h $(HDR) | $(B)
 	$(OO2SDK)/bin/cl65 $(CFLAGS) -I$(B) -m $(B)/STAXSFX.map -Ln $(B)/STAXSFX.lbl -o $@ \
-		test/staxsfx.c src/sound.c src/files.c os.lib
+		test/staxsfx.c src/sound.c src/files.c src/say.c os.lib
 
 # STAXHOLD: holds the sound card, so that the game can't have it (test/held.test).
-$(B)/STAXHOLD.816: test/staxhold.c | $(B)
-	$(OO2SDK)/bin/cl65 $(CFLAGS) -o $@ test/staxhold.c os.lib
+$(B)/STAXHOLD.816: test/staxhold.c src/say.c src/say.h | $(B)
+	$(OO2SDK)/bin/cl65 $(CFLAGS) -o $@ test/staxhold.c src/say.c os.lib
 
 # STAXSET: the settings' and the high score's files on the card, by the game's own settings.c (test/set.test).
-$(B)/STAXSET.816: test/staxset.c src/settings.c src/files.c $(HDR) | $(B)
+$(B)/STAXSET.816: test/staxset.c src/settings.c src/files.c src/say.c $(HDR) | $(B)
 	$(OO2SDK)/bin/cl65 $(CFLAGS) -m $(B)/STAXSET.map -Ln $(B)/STAXSET.lbl -o $@ \
-		test/staxset.c src/settings.c src/files.c os.lib
+		test/staxset.c src/settings.c src/files.c src/say.c os.lib
 
 # STAXTEST natively, for fast iteration during development.
 $(B)/staxtest: $(STAXTEST_SRC) $(ENGHDR) | $(B)

@@ -4,7 +4,10 @@
 # Colours are the masters' in art/backdrops/ (job 1 the moonbase, job 2 the gas giant), at 75% behind play.
 
 fail stax: error
-wait STAX:/>
+# From OODOS 2.13 COM1 is a terminal of its own: its shell's prompt says the card is up, and Startup has put
+# the screen's shell in STAX:. The game's lines reach COM1 as ESC _ strings (src/say.c); the screen's prompt
+# does not, so it is looked for on the screen.
+wait SYSTEM:/> 
 usb STAX-S\r
 wait stax: ready
 sleep 1200
@@ -681,4 +684,5 @@ key down q
 wait stax: sfx 82 33 0 26 0 9 1 0 0 0 1 0 6 2 0 1
 wait refused 0, tunes 3
 key up q
-wait STAX:/>
+sleep 300
+screen-shows STAX:/>

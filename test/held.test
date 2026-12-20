@@ -1,6 +1,9 @@
 # The sound card in another program's hands: the game is played as ever, and starts no effect and no song.
 fail staxhold: error
-wait STAX:/>
+# From OODOS 2.13 COM1 is a terminal of its own: its shell's prompt says the card is up, and Startup has put
+# the screen's shell in STAX:. The game's lines reach COM1 as ESC _ strings (src/say.c); the screen's prompt
+# does not, so it is looked for on the screen.
+wait SYSTEM:/> 
 usb STAXHOLD &\r
 wait staxhold: the card is held
 usb STAX-S\r
@@ -32,4 +35,5 @@ sleep 300
 key down q
 wait effects 0, refused 0, tunes 0
 key up q
-wait STAX:/>
+sleep 300
+screen-shows STAX:/>

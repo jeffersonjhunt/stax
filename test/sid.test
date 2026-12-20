@@ -1,6 +1,9 @@
 # The ten songs on the sound card: STAXSID plays each and compares the SIDs' registers with the tracker's.
 fail staxsid: error
 fail WRONG
-wait STAX:/>
+# From OODOS 2.13 COM1 is a terminal of its own: its shell's prompt says the card is up, and Startup has put
+# the screen's shell in STAX:. The game's lines reach COM1 as ESC _ strings (src/say.c); the screen's prompt
+# does not, so it is looked for on the screen.
+wait SYSTEM:/> 
 usb STAXSID\r
 wait staxsid: 10 songs right, 0 wrong

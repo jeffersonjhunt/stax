@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <os.h>
+#include "say.h"
 #include "files.h"
 #include "settings.h"
 
@@ -21,7 +22,7 @@ static void check(int ok, const char *what, unsigned n)
         passed++;
     } else {
         failed++;
-        printf("staxset: WRONG: %s %u\n", what, n);
+        say("staxset: WRONG: %s %u", what, n);
     }
 }
 
@@ -146,6 +147,6 @@ int main(void)
     settings_save();
     is_default("das too short", 2);
 
-    printf("staxset: %u passed, %u failed\n", passed, failed);
+    say("staxset: %u passed, %u failed", passed, failed);
     return 0;
 }

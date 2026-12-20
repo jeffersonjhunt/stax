@@ -4,13 +4,14 @@
  * MIT licence: see TRADEMARKS.md. */
 #include <stdio.h>
 #include <os.h>
+#include "say.h"
 
 int main(void)
 {
     if (snd_open()) {
-        printf("staxhold: error: no sound card\n");
+        say("staxhold: error: no sound card");
         return 1;
     }
-    printf("staxhold: the card is held\n");
+    say("staxhold: the card is held");
     for (;;) tm_sleep(1000);
 }
