@@ -37,7 +37,9 @@ tracked in Gitea (below). Start with the spec, then oocs's `docs/oo2-development
   decisions (quoted, with the date), reviews and the backlog are issues in this repository, on the
   **STAX board**: Backlog, Next, In progress, Waiting on owner,
   Ready to merge, Done. An issue names what it waits on (its dependencies) and its milestone.
-- Each unit of [PLAN.md](PLAN.md) has an issue. PLAN.md says what a unit is; the issue says where it stands.
+- Each unit of [PLAN.md](PLAN.md) from B7 on has an issue. PLAN.md says what a unit is; the issue says where it
+  stands. B0 to B5 were merged before the board and have none; B6 has only its fixes (stax issue 1); the gamepad,
+  left out of B1, is stax issue 7.
 - A pull request says `Closes #<issue>`. The owner merges it.
 - Agents push and comment as their own Gitea accounts, never with the owner's key.
 - New issues use the templates in `.gitea/ISSUE_TEMPLATE/`.
@@ -106,5 +108,18 @@ The first two are the skill's defaults, pinned so a change to the defaults can't
   `build/`, and a stale file passes tests it shouldn't.
 - **Worktrees omit gitignored files.** If a test skips there for want of one, that is a failure to report, not a
   pass.
+- **Traps of `oo2-test`.** From B7 to the SDK 0.3.0 move, tests that look at a moment in time stopped the work
+  seven times, and never for a fault in the game (stax issues 4, 5 and 21). Once the game was blamed and a fix
+  approved, then taken out again (`c79bf7c`, `2cd831c`). The owner, 2026-12-17: "take the fix out, did you write
+  tests following the testing methods in the SDLC? what does the test prove, can it really break, etc... I think we
+  need a test review, this is usually when we start usless thrashing with testing." So:
+  - `wait` for a line the game says, or look at a screen that has settled; don't `sleep` and then look at
+    something that is still changing.
+  - Check what stays, not what passes: nothing shorter than a few frames (the edge of the line flash, the tick as
+    a song stops).
+  - Let a key go after the `wait` for the line it causes, not while that line is printing.
+  - A step fails after 60 seconds of the computer's time: split a longer stretch into several `wait`s.
+  - Match a count with what comes before it: "0 failed" is also in "10 failed".
+  - When one of these fails, look at the test's timing before the game.
 - **On any test failure: stop,** write down what failed and the fix you propose, and ask before changing code or
   tests.

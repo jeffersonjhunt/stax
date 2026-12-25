@@ -103,5 +103,5 @@ platform is the OO-2 under OODOS 2.x, built with the OO-2 SDK (spec, "Rules of t
 
 ## B11 — Acceptance
 
-- The manual checks in spec.md, on the Mac app and the site's OO-2 emulator with `build/stax.img`.
+- The manual checks in spec.md, on the Mac app and the site's OO-2 emulator with `build/STAX.img`.
 - **Done:** every manual check ticked, with the owner.
