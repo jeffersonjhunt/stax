@@ -1,15 +1,24 @@
 # One Off Stax — working here
 
+## What this is
+
 A falling-block game for the OO-2 under OODOS 2.x, `STAX`, written in C with the OO-2 SDK. The spec is
 [spec.md](spec.md), the units of work are [PLAN.md](PLAN.md), the screens are [mockups/](mockups/). The work itself is
 tracked in Gitea (below). Start with the spec, then oocs's `docs/oo2-development.md` and the OODOS 2.x Programmer's Guide.
 
+- **Done** is One Off Stax 1.0, accepted by the owner (B11): ten jobs, each with its backdrop and song, then
+  overtime; the keyboard and a gamepad; settings and the high score kept.
+- **Out of scope:** changing an OOCS repository from here; anything not original (see *How to work*).
+- **Stage:** open for extension, closed for change, as in oocs. Nothing of One Off Stax has been published yet, so
+  anything here may still change until 1.0 is. After that it is only extended.
+- **Source of truth:** [spec.md](spec.md) (where the plan and the spec disagree, the spec wins), the
+  [mockups](mockups/) for how it looks, and the STAX board for what is planned and decided.
+
 ## Where things are
 
-- **This repo:** `stax` in the workspace (`/home/codemonkey/workspace/stax` in the container,
-  `/Users/jhunt/Source/Edda/games/stax` on the Mac). Origin: the Gitea server,
-  `ssh://git@git.tworivers:2222/jeffersonjhunt/stax.git` (web <https://git.tworivers:9443>). GitHub and
-  CodeCommit are only ever mirrors, never the origin.
+- **This repo:** `stax`, on the forge, which is `origin`. GitHub is only ever a mirror, never the origin. It is
+  published, so nothing private goes in it: no host names, home paths, addresses, personal details or credentials
+  (oocs `AGENTS.md`, "Content"). The machine's environment sheet has those.
 - **The OO-2 SDK** is the toolchain: oocc (`cl65 -t oodos`), `os.h` and `os.lib`, the emulator and the
   `oo2-mkcard`, `oo2-run` and `oo2-test` tools, in one download (oocs `docs/oo2-development.md`). The Makefile names
   it by `OO2SDK` and calls its tools by full path; the version is pinned in the README. Build nothing from the OOCS
@@ -25,18 +34,17 @@ tracked in Gitea (below). Start with the spec, then oocs's `docs/oo2-development
 ## Where work is tracked
 
 - **In Gitea, not in this repo,** by the process in oocs's `AGENTS.md` ("Where work is tracked"): plans, the owner's
-  decisions (quoted, with the date), reviews and the backlog are issues in
-  [stax](https://git.tworivers:9443/jeffersonjhunt/stax/issues), on the
-  [STAX board](https://git.tworivers:9443/jeffersonjhunt/-/projects/2): Backlog, Next, In progress, Waiting on owner,
+  decisions (quoted, with the date), reviews and the backlog are issues in this repository, on the
+  **STAX board**: Backlog, Next, In progress, Waiting on owner,
   Ready to merge, Done. An issue names what it waits on (its dependencies) and its milestone.
 - Each unit of [PLAN.md](PLAN.md) has an issue. PLAN.md says what a unit is; the issue says where it stands.
 - A pull request says `Closes #<issue>`. The owner merges it.
 - Agents push and comment as their own Gitea accounts, never with the owner's key.
+- New issues use the templates in `.gitea/ISSUE_TEMPLATE/`.
 
 ## How to work
 
-- **One worktree a unit:** `stax.worktrees/<unit>` (a sibling of this repo, at
-  `/home/codemonkey/workspace/stax.worktrees/<unit>`) on a branch `feat/<unit>` (`feat/b0-scaffold`, ...).
+- **One worktree a unit:** `stax.worktrees/<unit>` (a sibling of this repo) on a branch `feat/<unit>` (`feat/b0-scaffold`, ...).
   Never work on `main`. The owner merges.
 - **Generated assets are made by `tools/`,** never edited by hand: change the script and run it again. The mockups
   are generated too (`tools/ooe_mock640.py`); the game's drawing must stay the same design, so draw the UI sheet
@@ -46,7 +54,7 @@ tracked in Gitea (below). Start with the spec, then oocs's `docs/oo2-development
 - **Python** for tools: run as `python3 -I`; their requirements are in `tools/requirements.txt`.
 - **No Digital Research text or code**, no trademarked names or art, and every tune, picture and sound original.
 
-## SDLC
+## How work is run, and how it reaches the owner
 
 The lifecycle is the **`sdlc` skill** (`code-monkeys/007/skills/sdlc`). Each unit of [PLAN.md](PLAN.md) is tier
 `undeployed`: it builds files verified in the emulator and ships nothing to a runtime.
@@ -56,9 +64,34 @@ worktree's root (gitignored).
 <!-- sdlc:begin -->
 release.merge_by: host
 verify.require_negative: true
+tracker: gitea
+roles.coordinator: claude-coord
+roles.builder: claude-builder
+skill.min_version: 1.6.1
+setup.roles: coordinated
+setup.model: oocs
+milestone.current: STAX 1.0
+setup.accepted: 2026-12-25
 <!-- sdlc:end -->
 
-Both are the skill's defaults, pinned so a change to the defaults can't move this project.
+The first two are the skill's defaults, pinned so a change to the defaults can't move this project.
+
+- **The coordinator only coordinates; builders build,** as in oocs. `claude-coord` plans, briefs and checks and
+  talks to the owner; a unit's code, tests and docs are built by a builder (`claude-builder`). B0 to B10 were built
+  by the coordinator itself, before this was written down here; what is left is mostly the owner's (B11).
+- **Where it stands** (`milestone.current`): one milestone, **STAX 1.0**. B0 to B10 are merged; B11, the owner's
+  acceptance, is open.
+- **How a build reaches the owner:** the verified card image, copied to the workspace's `images/` folder as
+  `stax-b<unit>-<name>.img` at the end of a unit; for B11 an acceptance card with a list of what to try, on its
+  issue. The owner merges; that is the acceptance of a pull request.
+
+### What is copied from the model, oocs
+
+- **Copied:** tracking on a Gitea board with an issue for each unit, the six columns and the owner's decisions
+  quoted; the two agents' accounts; the owner merging pull requests; the testing rules (proportion, nothing
+  pinned).
+- **Left out:** release trains and the family's pins (one game, one campaign); the assets site until 1.0 is
+  published; `tools/gate.sh` (the game's test is short and runs where the session is).
 
 ### What `verify` means here
 
@@ -68,7 +101,8 @@ Both are the skill's defaults, pinned so a change to the defaults can't move thi
   broken kick entry), see the test catch it, then take the fault out. Don't commit must-fail cases or pinned
   sizes, counts or times (the OOCS testing rules); a measurement is reported.
 - **A pixel test that compares nothing fails.** Check the region's size and that it isn't all one colour.
-- **Build from clean** (`make clean test`) before claiming a unit: the tools' outputs and the card are in
+- **The gate** is a build from clean and the test (`make clean test`), once, before claiming a unit. Its time has
+  not been measured: write it here at the next run. Why from clean: the tools' outputs and the card are in
   `build/`, and a stale file passes tests it shouldn't.
 - **Worktrees omit gitignored files.** If a test skips there for want of one, that is a failure to report, not a
   pass.

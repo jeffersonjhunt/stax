@@ -6,7 +6,7 @@ faster, then endless overtime. Tagline: STACK FAST. Written in C with the OO-2 S
 
 **Status:** B0–B10 built: the whole game plays from the keyboard or a gamepad, with its songs, effects, menus and
 settings, and keeps the high score. What is next is on the
-[STAX board](https://git.tworivers:9443/jeffersonjhunt/-/projects/2).
+STAX board, on the forge.
 
 Esc or P pauses; Q quits, from the title, pause or game over. The keys can be changed in SETTINGS, KEYS; the defaults are
 in the spec ("Controls and input"), with a gamepad's buttons. The game writes two files in its bundle,
