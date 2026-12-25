@@ -23,13 +23,15 @@ tracked in Gitea (below). Start with the spec, then oocs's `docs/oo2-development
   `oo2-mkcard`, `oo2-run` and `oo2-test` tools, in one download (oocs `docs/oo2-development.md`). The Makefile names
   it by `OO2SDK` and calls its tools by full path; the version is pinned in the README. Build nothing from the OOCS
   repos' sources. Where it is, how to get it, and the `OO2SDK` convention: [docs/BUILD.md](docs/BUILD.md).
-- **The OOCS repos** beside this one in the workspace (`../oocs`, `../oodos`, `../oo-2`, `../oocc`, `../ooe-6502`)
-  are for reading: oodos's `docs/oodos2-programmers-guide/` and `test/oo2/progs/`, oo-2's `hw/design.md` ("Video",
-  "Sound"), oocc's `doc/oodos.md`, oocs's `examples/starter`. Read them at their `main` (fetch first). Never commit
-  to them from here.
+- **The OOCS repos** (`oocs`, `oodos`, `oo-2`, `oocc`, `ooe-6502`) are the platform's own projects: the family and
+  its SDK, the operating system, the machine, the C compiler and the emulator. The game depends on the OO-2 SDK
+  alone, and no clone of them is kept beside this one: what the game needs to know comes from the SDK (its
+  `README.txt`, its headers and the development guide it names). A file of one of them can be read on the forge
+  when a question needs it. Issues for them are filed in their own repositories; never commit to them from here.
 - **The model to copy:** oocs's `examples/starter` (its Makefile and `oo2-test` script).
-- **If the game needs something OODOS doesn't have,** write a request (what, why, what the game does without it),
-  put it in `reference/`, and stop for the owner. Don't patch an OOCS repo from this one.
+- **If the game needs something OODOS doesn't have,** or the SDK doesn't say what it needs to know, write a request
+  (what, why, what the game does without it) ready to file in the OOCS repository concerned, put it in
+  `reference/`, and stop for the owner. Don't patch an OOCS repo from this one.
 
 ## Where work is tracked
 
@@ -73,6 +75,7 @@ skill.min_version: 1.6.1
 setup.roles: coordinated
 setup.model: oocs
 milestone.current: STAX 1.0
+harvest.last: B0 to B10 (2026-12-25, issue 21)
 setup.accepted: 2026-12-25
 <!-- sdlc:end -->
 
@@ -93,7 +96,9 @@ The first two are the skill's defaults, pinned so a change to the defaults can't
   quoted; the two agents' accounts; the owner merging pull requests; the testing rules (proportion, nothing
   pinned).
 - **Left out:** release trains and the family's pins (one game, one campaign); the assets site until 1.0 is
-  published; `tools/gate.sh` (the game's test is short and runs where the session is).
+  published; running the gate through `gate.sh` (the game's test is short and runs where the session is). If a
+  run ever becomes heavy, use the installed fleet tool, `~/.config/sdlc/tools/gate.sh` (its `README.md` is beside
+  it); it needs no clone of oocs.
 
 ### What `verify` means here
 
