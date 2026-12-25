@@ -53,11 +53,13 @@ COPY STAX:/STAX.APP SYSTEM:/System/Commands
 It is about 13 MB, so `SYSTEM:` must have the room: the SDK's card's has not. Started by a path from some other folder
 (`GAMES:/STAX`), the game can't find its files, for OODOS does not tell a program where it is: `CD` there first.
 
-## The OOCS reference repos (read-only)
+## The OOCS repositories
 
-Beside the repo in `~/workspace/`, cloned from the Gitea origin `jeffersonjhunt/...`:
+The game builds and tests with the SDK alone: no clone of an OOCS repository is kept beside this one. Start from
+the SDK (its `README.txt`, its headers, and the development guide it names). When that is not enough, these are
+the files to read on the forge:
 
-| Repo | Use it for |
+| Repo | What it has |
 | --- | --- |
 | `oocs` | `docs/oo2-development.md` (SDK: build, cards, run, test, debug); `examples/starter` (the Makefile and `oo2-test` script to copy); `livery/` (the OO-2 plate this game carries, already in [../art/livery/](../art/livery/)); `AGENTS.md` (the testing rules) |
 | `oodos` | `docs/oodos2-programmers-guide/` (ch 2 memory, 4 the C wrappers, 5 files, 7 input+timing, 8 video, 9 sound, 3 every call); `test/oo2/progs/` (`vidt.c`, `sndt.c`, `devt.c`) |
@@ -65,8 +67,9 @@ Beside the repo in `~/workspace/`, cloned from the Gitea origin `jeffersonjhunt/
 | `oo-2` | `hw/design.md`, "Video" and "Sound" (the cards' commands and records) |
 | `ooe-6502` | the emulator (behind `oo2-test`/`oo2-run`) and its headless/debugger scripting |
 
-Read them at their `main` (`git -C <repo> fetch && git -C <repo> reset --hard` first). **Never commit to them from
-here.** If the game needs something OODOS lacks, write a request in [../reference/](../reference/) and stop.
+**Never commit to them from here.** Issues for them are filed in their own repositories. If the game needs
+something OODOS lacks, or the SDK doesn't say what the game needs to know, write a request in
+[../reference/](../reference/), ready to file in the repository concerned, and stop.
 
 ## Conventions (fixed for this project)
 

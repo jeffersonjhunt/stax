@@ -7,7 +7,8 @@
   (<https://claude.ai/artifact/GF7kAbj5z5XYM21NJLk7cT>). [../spec.md](../spec.md) replaces it; edit the spec here.
 - The mockup canvas: <https://claude.ai/artifact/49iQcyFDEBNBNhvGoxN83x> (copied into [../mockups/](../mockups/)).
 
-In the OOCS repos (beside this one in the workspace; read each at its `main`):
+In the OOCS repos (no clone of them is kept beside this one: the SDK comes first, and these are read on the forge
+when it is not enough):
 
 | What | Where |
 | --- | --- |
