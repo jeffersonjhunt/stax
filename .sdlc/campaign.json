@@ -32,7 +32,7 @@
   },
   "started": "2026-11-20T22:37:16Z",
   "config": {
-    "claude_md": "/home/codemonkey/workspace/games/stax/CLAUDE.md",
+    "claude_md": "CLAUDE.md",
     "overrides": {
       "release.merge_by": "host",
       "verify.require_negative": "true"
